@@ -5,7 +5,7 @@ def read() -> list[str]:
     return Path(__file__).with_name("input.txt").read_text().strip().splitlines()
 
 
-def min_instructions(barcode: str) -> int:
+def find_pattern(barcode: str) -> tuple[int, dict[int, str]]:
     known = [(i, ch) for i, ch in enumerate(barcode) if ch != "?"]
     for k in range(1, len(barcode) + 1):
         seen: dict[int, str] = {}
@@ -16,8 +16,12 @@ def min_instructions(barcode: str) -> int:
             elif seen[r] != ch:
                 break
         else:
-            return k
-    return len(barcode)
+            return k, seen
+    return len(barcode), dict(known)
+
+
+def min_instructions(barcode: str) -> int:
+    return find_pattern(barcode)[0]
 
 
 def solve_one(barcodes: list[str]) -> int:
